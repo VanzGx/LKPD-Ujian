@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // function hitungNilai () {
+//     let PABP = Number(prompt("Masukan nilai PABP"))
+//     let MTK = Number(prompt("Masukan nilai MTK"))
+//     let DPK = Number(prompt("Masukan nilai DPK"))
+//     let ratarata = (PABP - MTK - DPK) / 3
+//     if (ratarata > 80 && ratarata <100) {
+//         return "A"
+//     } else if (ratarata > 75 && ratarata <79){
+//         return "B"
+//     } else if (ratarata >65 && ratarata <74) {
+//         return "C"
+//     } else if (ratarata > 40 && ratarata <64){
+//         return "D"
+//     } else if (ratarata > 0 && ratarata < 39) {
+//         return "E"
+//     } else {
+//         return "K"
+//     }
+    
+// }
+// alert(hitungNilai())
+
+//nomor2//
+// function laporanCode (kode){
+//     kode = prompt("Masukan nomor kode pegawai : ")//22505197803//
+//     let golongan = kode.substring(0,1);
+//     let tanggal = kode.substring (1,3)
+//     let bulan = kode.substring (3,5)
+//     let tahun = kode.substring (5, 9)
+//     let nomorUrut = kode.substring (9, 11)
+//     if (typeof bulan !== 'number' || !Number.isInteger(bulan)){
+//         return 'Error : Input harus bilangan bulat'
+//     } else if (bulan <1 || bulan >12){
+//         return 'Angka dalam range 1-12'
+//     }
+
+//     const month = [
+//         'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+//         'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+//     ];
+
+//     return `Golongan : ${golongan}
+//             Tanggal : ${tanggal}-${month[bulan - 1]}-${tahun}
+//             Nomor urut : ${nomorUrut}`;
+
+// }
+// alert (laporanCode())
+
+//nomor3//
+let waktu = prompt("Masukan waktu dalam format (08:12:54)");
+
+function DataWaktu(waktu) {
+    let part = waktu.split(":");
+    let jam = Number(part[0]);
+    let menit = Number(part[1]);
+    let detik = Number(part[2]) + 1;
+
+    if (detik == 60) {
+        detik = 0;
+        menit = menit + 1;
+    }
+
+    if (menit == 60) {
+        menit = 0;
+        jam = jam + 1;
+    }
+
+    if (jam == 24) {
+        jam = 0;
+    }
+
+    alert(
+        (jam < 10 ? "0" : "") + jam + ":" +
+        (menit < 10 ? "0" : "") + menit + ":" +
+        (detik < 10 ? "0" : "") + detik
+    );
+}
+
+DataWaktu(waktu);
+
+    </script>
+</body>
+</html>

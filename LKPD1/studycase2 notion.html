@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let namaPelanggan = prompt("Masukan nama anda : ")
+        let namaFilm = prompt("Pilih film yang ingin di tonton : Petualangan galaksi|Misteri malam|Pahlawan Nusantara|Dunia fantasy")
+        let jenisStudio = prompt("Pilih studio yang anda inginkan : Regular|Premium|VIP")
+        let totalTiket = Number(prompt("Masukan jumlah pembelian tiket : "))
+        let Member = prompt ("Masukan status member : Gold|Silver|Regular")
+        let harga = 0;
+
+        switch(namaFilm){
+            case "Petualangan galaksi" :
+                harga = 35000
+                break;
+            case "Misteri malam" :
+                harga = 40000
+                break;
+            case "Pahlawan Nusantara" :
+                harga = 30000
+                break;
+            default :
+                harga = 45000
+        }
+
+        switch(jenisStudio){
+            case "Premium":
+                biaya = 20000
+                break;
+            case "VIP" : 
+                biaya = 40000
+            default : 
+                biaya = 0
+        } 
+        
+
+        let subtotal = (namaFilm + jenisStudio) * jumlahTiket
+        let diskon = 0;
+
+        if (totalTiket >= 5){
+            diskon = subtotal * 0.10
+        }
+        let diskonTambahan = 0;
+        if (subtotal >= 300000){
+            diskonTambahan = 25000
+        }
+
+        let statusMember, diskonMember = 0;
+
+switch (member) {
+    case "1":
+        statusMember = "Gold";
+        diskonMember = 0.20;
+        break;
+    case "2":
+        statusMember = "Silver";
+        diskonMember = 0.10;
+        break;
+    case "3":
+        statusMember = "Non-Member";
+        diskonMember = 0;
+        break;
+    default:
+        alert("Status member tidak valid!");
+        throw new Error("Status member tidak valid");
+}
+
+        let totalDiskon = (subtotal - diskon - diskonTambahan) 
+        let diskonSetelahMember = totalDiskon * diskonMember
+        let biayaLayanan = totalTiket * 3000
+
+        let metodePembayaran = prompt("Masukan metode pembayaran : E-wallet|Debit|Tunai")
+
+        switch (metodePembayaran) {
+            case "Tunai" : 
+                admin = 0
+                break;
+            case "E-wallet" : 
+                admin = 2000
+                break
+            case "Debit" : 
+                admin = 5000
+                break;
+            default : 
+            alert ("Metode pembayaran tidak valid!")
+            throw new Error ("Metode pembayaran invalid")
+        }
+        let totalAkhir = totalDiskon + metodePembayaran
+        document.write(
+            "<h1><b> ====STRUK PEMESANAN TIKET CINEMAX==== </b></h1>" +
+                "<p> Nama Pelanggan : " + namaPelanggan +
+                "<br> Film : " + namaFilm +
+                "<br> Studio : " + jenisStudio +
+                "<br> Status member : " 
+        )
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //study case sooal supermarket//
+        
+        let statusMember = prompt("Masukan status kepemilikan kartu member dengan mengisi/gold/silver/non member : ")
+        let totalBelanja = Number(prompt("Masukan total belanja : "))
+        let diskon = 0;
+        let metodePembayaran = prompt("Masukan metode bayar/E-wallet/Transfer/Cash")
+        let biayaAdmin = 0;
+        
+        
+        if (statusMember == "gold"){
+            if (totalBelanja >= 300000){
+                diskon = 0.20;
+            }else{
+                diskon = 0.15;
+            }
+        } else if (statusMember == "silver") {
+            diskon = 0.1;
+        } else {
+            diskon = 0.05;
+        }
+
+        //potongan harga///
+        let jumlahDiskon = totalBelanja * diskon;
+        let totalSetelahDiskon = totalBelanja - jumlahDiskon
+
+        //switch case//
+        switch(metodePembayaran){
+            case "E-wallet":
+                biayaAdmin = 1000
+                break;
+            case "Transfer":
+                biayaAdmin = 2500
+                break;
+            case "CC":
+                biayaAdmin = 5000
+                break;
+            default :
+                biayaAdmin = 0
+                break;
+
+        }
+
+        //total pembayaran//
+        let totalPembayaranAkhir = totalSetelahDiskon + biayaAdmin;
+        document.write(
+            "<p>Struk belanja : " + totalPembayaranAkhir + 
+            "<br> Status member : " + statusMember +
+            "<br>Diskon member/Non-member : " + jumlahDiskon +
+            "<br>Biaya admin : " + biayaAdmin +
+            "<br>Total belanja : " + totalSetelahDiskon + "</p>"
+        )
+    </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //nomor 1//
+        for (let i = 0; i < 5; i++) {
+            let nama = prompt("Masukan nama anda :");
+            if (!nama) break;
+            alert("Selamat datang " + nama);
+        }
+        //nomor 2//
+        let totalTabungan = 0;
+        for (let hari = 1; hari <= 10; hari++) {
+            const awal = totalTabungan;
+            totalTabungan += 5000;
+            alert(`Hari ${hari}: Rp${awal} + Rp5000 = Rp${totalTabungan}`);
+        }
+
+        //nomor 3//
+        let totalLaptop = 0, hariLaptop = 0;
+        while (totalLaptop < 5000000) {
+            const awal = totalLaptop;
+            totalLaptop += 25000;
+            hariLaptop++;
+            alert(`Hari ${hariLaptop}: Rp${awal} + Rp25000 = Rp${totalLaptop}`);
+        }
+        alert(`Target tercapai dalam ${hariLaptop} hari.`);
+
+        //nomor 4//
+        const jumlahPeserta = Number(prompt("Jumlah peserta:"));
+        let hasilSeleksi = "";
+        let jumlahLolos = 0;
+
+        for (let i = 0; i < jumlahPeserta; i++) {
+            const nama = prompt("Nama peserta ke-" + (i + 1) + ":");
+            const kelas = prompt("Asal kelas:");
+            const nilai = Number(prompt("Nilai tes coding:"));
+            const lolos = nilai >= 80;
+            if (lolos) jumlahLolos++;
+            hasilSeleksi += (i + 1) + ". " + nama + " | " + kelas + " | " + nilai +
+                " | " + (lolos ? "Lolos" : "Belum lolos") + "\n";
+        }
+
+        alert("Data peserta:\n" + hasilSeleksi + "\nJumlah lolos: " + jumlahLolos);
+    </script>
+</body>
+</html>

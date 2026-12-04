@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let jumlahPembeli = Number(prompt("Masukan jumlah pembeli : "))
+        let hargaBuku = 5000;
+        let totalBuku = 0;
+        let jumlahDiskonKecil = 0;
+        let jumlahDiskonBesar = 0;
+        let totalHarga = 0;
+
+        function program(jumlahBuku){
+            for (let i = 1; i <= jumlahPembeli; i++) {
+                jumlahBuku = Number(prompt("Masukan jumlah buku pembeli ke " + i))
+                let pendapatanPembeli = 0;
+                totalBuku += jumlahBuku;
+
+                if (jumlahBuku < 100) {
+                    totalHarga = jumlahBuku * hargaBuku;
+                } else if (jumlahBuku <= 200) {
+                    jumlahDiskonKecil++;
+                    pendapatanPembeli = (100 * hargaBuku * 0.95)
+                        + ((jumlahBuku - 100) * hargaBuku * 0.85);
+                } else {
+                    jumlahDiskonBesar++;
+                    pendapatanPembeli = (100 * hargaBuku * 0.93)
+                        + (100 * hargaBuku * 0.83)
+                        + ((jumlahBuku - 200) * hargaBuku * 0.73);
+                }
+
+                totalHarga += pendapatanPembeli;
+            }
+
+            let rataRataPendapatan = jumlahPembeli > 0
+                ? totalHarga / jumlahPembeli
+                : 0;
+
+            alert(
+                `Jumlah pembeli: ${jumlahPembeli}\n` +
+                `Total buku yang dibeli: ${totalBuku}\n` +
+                `Pembeli diskon kecil: ${jumlahDiskonKecil}\n` +
+                `Pembeli diskon besar: ${jumlahDiskonBesar}\n` +
+                `Total pendapatan: Rp${totalHarga}\n` +
+                `Rata-rata pendapatan: Rp${rataRataPendapatan}`
+            );
+        }
+        program()
+    </script>
+</body>
+</html>
+
+//100 pertama di diskon 5%. 150 - 100 *  0.5| jumlah buku - 100 * 0.15

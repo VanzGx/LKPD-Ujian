@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //study case
+        function tahun () {
+            let angka = Number(prompt("Masukan angka tahun"))
+            for(angka = 1600; angka <2500; angka++){
+                if (angka % 4 == 0) {
+                    if (angka % 100 != 0) {
+                        console.log (angka + " tahun kabisat")
+                    } else if (angka % 400 == 0) {
+                        console.log (angka + " tahun kabisat")
+                    } else {
+                        console.log (angka + " bukan tahun kabisat")
+                    }
+                } 
+            }
+        }
+        tahun()
+
+        //while
+        function tahun2 () {
+            let angka = Number(prompt("Masukan angka tahun"))
+            while(angka < 2500){
+                if (angka % 4 == 0) {
+                    if (angka % 100 != 0) {
+                        console.log (angka + " tahun kabisat")
+                    } else if (angka % 400 == 0) {
+                        console.log (angka + " tahun kabisat")
+                    } else {
+                        console.log (angka + " bukan tahun kabisat")
+                    }
+                } 
+                angka++
+            }
+        }
+
+
+        //do while//
+        function tahun3 () {
+            let angka = Number(prompt("Masukan angka tahun"))
+            do{
+                if (angka % 4 == 0) {
+                    if (angka % 100 != 0) {
+                        console.log (angka + " tahun kabisat")
+                    } else if (angka % 400 == 0) {
+                        console.log (angka + " tahun kabisat")
+                    } else {
+                        console.log (angka + " bukan tahun kabisat")
+                    }
+                } 
+                angka++
+            }while(angka < 2500)
+        }
+
+        //nomor 4//
+        let totalHarga = 0;
+        for(totalHarga = 0; totalHarga < 3; totalHarga++) {
+            let hargaBarang = Number(prompt("Masukan harga barang"))
+            alert (hargaBarang)
+            totalHarga += hargaBarang
+        }
+
+        if (totalHarga >= 100000) {
+            bayar = totalHarga - (totalHarga * 0.1)
+        } else {
+            alert (`Tidak mendapatkan diskon ${bayar}`)
+        }
+        alert (`Total harganya adalah ${bayar}`)
+    </script>
+</body>
+</html>

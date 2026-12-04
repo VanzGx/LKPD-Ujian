@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //nomor 1//
+        let dataSiswa = [];
+
+        for (let i = 1; i <= 3; i++) {
+            let nama = prompt("Masukkan nama siswa ke-" + i);
+            let MTK = Number(prompt("Masukkan nilai MTK " + nama));
+            let INDO = Number(prompt("Masukkan nilai Bahasa Indonesia " + nama));
+            let INGG = Number(prompt("Masukkan nilai Bahasa Inggris " + nama));
+            let DPK = Number(prompt("Masukkan nilai DPK " + nama));
+            let Agama = Number(prompt("Masukkan nilai Agama " + nama));
+            let kehadiran = Number(prompt("Masukkan persentase kehadiran " + nama));
+
+            let nilaiValid = [MTK, INDO, INGG, DPK, Agama, kehadiran];
+
+            if (!nama || !nilaiValid) {
+                document.write("<p>Data siswa ke-" + i +
+                    " belum lengkap atau tidak valid. Semua komponen harus diisi.</p>");
+                    continue;
+            }
+
+            let total = MTK + INDO + INGG + DPK + Agama;
+
+            dataSiswa.push({
+                nama: nama,
+                total: total,
+                kehadiran: kehadiran
+            });
+        }
+
+        let juara = dataSiswa.filter(siswa =>
+            siswa.total >= 475 && siswa.kehadiran === 100
+        );
+
+        juara.sort((a, b) => b.total - a.total);
+
+        document.write("<h2>Hasil Pencarian Juara Kelas</h2>");
+
+        if (juara.length === 0) {
+            document.write("<p>Tidak ada siswa yang memenuhi syarat.</p>");
+        } else {
+            juara.forEach((siswa, index) => {
+                document.write(
+                    "<p>" + (index + 1) + ". " + siswa.nama +
+                    " - Total: " + siswa.total +
+                    ", Kehadiran: " + siswa.kehadiran + "%</p>"
+                );
+            });
+        }
+
+        //nomor 2 Hasil penjualan ticket//
+
+        // let VIP = 50;
+        // let Eksekutif = 50;
+        // let ekonomi = 50;
+        // let pembelianVIP = prompt(`Masukan jumlah tiketVIP yang ingin dibeli (${VIP})`)
+        // let pembelianEksekutif = prompt(`Masukan jumlah tiket Eksekutif yang ingin dibeli (${Eksekutif})`)
+        // let pembelianEkonomi = prompt(`Masukan jumlah tiket Ekonomi yang ingin dibeli (${ekonomi})`)
+        // if (VIP - pembelianVIP >= 35) {
+        //     document.write("<br>Keuntungan penjualan tiket VIP adalah 25%. Dengan jumlah tiket yang terjual adalah " + pembelianVIP + "</br>")
+        // } else if (VIP - pembelianVIP >= 20 && VIP - pembelianVIP <35) {
+        //    document.write("<br>Keuntungan penjualan tiket VIP adalah 15%. Denngan jumlah tiket yang terjual adalah " + pembelianVIP + "</br>")
+        // } else {
+        //     document.write("<br>Keuntungan penjualan tiket VIP adalah 5%. Dengan jumlah tiket yang terjual adalah " + pembelianVIP + "</br>")
+        // } if (Eksekutif - pembelianEksekutif >= 40) {
+        //     document.write("<br>Keuntungan penjualan tiket Eksekutif adalah 20%. Dengan jumlah tiket yang terjual adalah " + pembelianEksekutif + "</br>")
+        // } else if (Eksekutif - pembelianEksekutif >= 20 && Eksekutif - pembelianEksekutif <40) {
+        //     document.write("<br>Keuntungan pemjualan tiket eksekutif adalah 10%. Dengan jumlah tiket yang terjual adalah " + pembelianEksekutif + "</br>")
+        // } else {
+        //     document.write("<br>Keuntungan penjualan tiket eksekutif adalah 2%. Dengan jumlah tiket yang terjual adalah " + pembelianEksekutif + "</br>")
+        // } if (pembelianEkonomi >= 0) {
+        //      document.write("<br>Keuntungan penjualan tiket Ekonomi adalah 7%. Dengan jumlah tiket yang terjual adalah " + pembelianEkonomi + "</br>")
+        // } else {
+        //     document.write("<br>Tidak ada penjualan"+"</br>") \
+        // }
+    </script>
+</body>
+</html>
+
+
+       
